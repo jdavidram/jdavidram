@@ -12,7 +12,7 @@ function Home() {
                 </div>
                 <aside>
                     <h1>¡Hello, I'm <strong>JDavid Ram</strong></h1>
-                    <p>Software developer in <strong>Colombia</strong></p>
+                    <p>Environmental engineer in <strong>Colombia</strong></p>
                 </aside>
             </header>
         </Layout>

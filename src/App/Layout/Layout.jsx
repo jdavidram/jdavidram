@@ -1,49 +1,42 @@
-import { Instagram, YouTube, Github, Threads, LinkedIn, RightArrow } from "../Tools/Icons";
-import { ReactComponent as Logo } from "../logo.svg";
-import { Link } from 'react-router-dom';
+import { FaInstagram, FaYoutube, FaLinkedin, FaGithub, FaSquareThreads, FaBars } from "react-icons/fa6";
+import { Colibri } from '@mteherandev/colombia-icons-react';
 import "./Layout.scss";
+import { Link } from "react-router-dom";
 
-const showNav = () => {
-    let universe = document.getElementById("universe");
-    let arrow = document.getElementById("arrow");
-    if (universe.style.left !== "calc(-50px + 100vw)") {
-        universe.style.left = "calc(-50px + 100vw)";
-        arrow.style.transform = "rotate(-180deg)";
-    } else {
-        universe.style.left = "0px";
-        arrow.style.transform = "rotate(0deg)";
-    }
-};
+function Logo({ className }) {
+    return (
+        <div className={ "logo " + className }>
+            <Colibri />
+            <h1>Minería<br /><strong>Circular</strong></h1>
+        </div>
+    );
+}
 
-function Header({ menu }) {
+function Navigator() {
+    const links = [
+        {to: "/", text: "Home"},
+        {to: "/", text: "About"},
+        {to: "/", text: "Projects"},
+        {to: "/", text: "Contact"}
+    ];
     return (
         <nav>
-            <div id="button">
-                <button onClick={ () => showNav() }>
-                    <RightArrow id="arrow" />
-                </button>
-                <ul>
-                    { menu.map((opt, id) => (
-                        <li key={ id }>
-                            <Link to={ opt.link }>{ opt.txt }</Link>
-                        </li>
-                    )) }
-                </ul>
-                <span className="corner">
-                    <span className="top right"></span>
-                </span>
+            <Logo className="light" />
+            <button className="btn-solid theme-primary" type="button" data-bs-toggle="menu" aria-expanded="false">
+                <FaBars />
+            </button>
+            <div className="menu">
+                { links.map((link, id) => (
+                    <Link key={ id } className="menu-item" to={ link.to }>{ link.text }</Link>
+                )) }
             </div>
-            <div id="logo">
-                <span className="corner">
-                    <span className="top left"></span>
-                </span>
-                <Link to="/">
-                    <span>
-                        <Logo />
-                        <h1>jdavid.ram</h1>
-                    </span>
-                </Link>
-            </div>
+            <ul>
+                { links.map((link, id) => (
+                    <li key={ id }>
+                        <Link to={ link.to }>{ link.text }</Link>
+                    </li>
+                )) }
+            </ul>
         </nav>
     );
 }
@@ -51,63 +44,59 @@ function Header({ menu }) {
 function Footer() {
     return (
         <footer>
-            <span className="corner">
-                <span className="bottom left"></span>
-            </span>
-            <ul>
-                <li>
-                    <a href="https://www.instagram.com/jdavid.ram/" target="_blank" rel="noopener noreferrer">
-                        <Instagram />
-                    </a>
-                </li>
-                <li>
-                    <a href="https://www.youtube.com/@jdavidram" target="_blank" rel="noopener noreferrer">
-                        <YouTube />
-                    </a>
-                </li>
-                <li>
-                    <a href="https://www.linkedin.com/in/david-ramirez-rodriguez/" target="_blank" rel="noopener noreferrer">
-                        <LinkedIn />
-                    </a>
-                </li>
-                <li>
-                    <a href="https://github.com/jdavidram" target="_blank" rel="noopener noreferrer">
-                        <Github />
-                    </a>
-                </li>
-                <li>
-                    <a href="https://www.threads.com/@jdavid.ram" target="_blank" rel="noopener noreferrer">
-                        <Threads />
-                    </a>
-                </li>
-            </ul>
+            <div className="bye">
+                <aside className="footer-content">
+                    <Logo className="dark" />
+                </aside>
+                <div className="social">
+                    <h4>Social media</h4>
+                    <ul>
+                        <li>
+                            <a href="https://www.instagram.com/jdavid.ram/" target="_blank" rel="noopener noreferrer">
+                                <FaInstagram />
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.youtube.com/@jdavidram" target="_blank" rel="noopener noreferrer">
+                                <FaYoutube />
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/in/david-ramirez-rodriguez/" target="_blank" rel="noopener noreferrer">
+                                <FaLinkedin />
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://github.com/jdavidram" target="_blank" rel="noopener noreferrer">
+                                <FaGithub />
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.threads.com/@jdavid.ram" target="_blank" rel="noopener noreferrer">
+                                <FaSquareThreads />
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div className="copyright">
+                <p>&copy; { new Date().getFullYear() } Minería Circular - Todos los derechos reservados.</p>
+                <ul>
+                    <li>Cumplimiento normativo</li>
+                    <li>Sostenibilidad</li>
+                    <li>Economía circular</li>
+                </ul>
+            </div>
         </footer>
     );
 }
 
 function Layout({ children }) {
-    const menu = [
-        {link: "/", txt: "Home"},
-        {link: "/", txt: "About"},
-        {link: "/", txt: "Projects"},
-        {link: "/", txt: "Contacts"}
-    ];
     return (
         <>
-        <ul className="navAside">
-            { menu.map((opt, id) => (
-                <li key={ id } onClick={ () => showNav() }>
-                    <Link to={ opt.link }>{ opt.txt }</Link>
-                </li>
-            )) }
-        </ul>
-        <div id="universe">
-            <Header menu={ menu } />
-            <main>
-                { children }
-            </main>
-            <Footer />
-        </div>
+        <Navigator />
+        { children }
+        <Footer />
         </>
     );
 }
